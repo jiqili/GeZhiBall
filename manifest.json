@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Ge Zhi Ball",
+  "version": "1.0",
+  "description": "A browser extension to automatically extract text and video info from specific websites.",
+  "icons": {
+    "200": "icon.png"
+  },
+  "action": {
+    "default_title": "Add to GeZhi Ball"
+  },
+  "permissions": ["activeTab", "tabs", "notifications", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"], 
+      "js": ["contentScript.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
